@@ -25,7 +25,7 @@ gtag('config', '${GA_ID}', {
 const fix = html => BASE ? html.replace(/(href|src|action)="\/(?!\/)/g, `$1="${BASE}/`) : html;
 
 const FONT = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">`;
-const page = ({ title, desc, path, body, jsonld = '' }) => fix(`<!DOCTYPE html>
+const page = ({ title, desc, shareDesc = '', path, body, jsonld = '' }) => fix(`<!DOCTYPE html>
 <html lang="ko" data-base="${BASE}">
 <head>
 <meta charset="utf-8">
@@ -34,10 +34,16 @@ const page = ({ title, desc, path, body, jsonld = '' }) => fix(`<!DOCTYPE html>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${path}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}">
+<meta property="og:description" content="${esc(shareDesc || desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:site_name" content="강사 AI 노출 진단">
+<meta property="og:image" content="${SITE}/og.png?v=2">
+<meta property="og:image:secure_url" content="${SITE}/og.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI에게 강사를 물으면, 내 이름이 나올까? — AI 6곳의 답과 내 이름 비교">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -121,6 +127,7 @@ const exRows = ex.responses.map(r => `<div class="row"><b>${esc(r.model)}</b><sp
 const index = page({
   title: '강사 AI 노출 진단 — AI에게 강사를 물으면, 내 이름이 나올까?',
   desc: `ChatGPT·Claude·Gemini·네이버 AI 등 6곳에 강사를 물었을 때 내 이름이 나오는지, AI가 어디를 읽는지 GenRank.com 데이터로 확인하고 4주 실행 계획을 받는 개인 강사용 무료 진단입니다.`,
+  shareDesc: 'ChatGPT·네이버 AI 등 6곳의 실제 답에 내 이름이 나오는지 확인하고, AI가 읽는 곳과 4주 실행 계획을 무료로 받아 보세요.',
   path: '/',
   body: `<main>
 <section class="hero"><div class="wrap hero-grid">
