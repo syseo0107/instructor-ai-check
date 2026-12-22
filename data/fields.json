@@ -1,0 +1,16 @@
+{
+  "_note": "강사 분야와 GenRank.com 질문 연결. match는 질문 문장에 들어 있는 낱말. categories는 순위·출처를 가져올 카테고리 key.",
+  "categories": [
+    { "key": "people-educators", "name": "강사 및 교육 인플루언서" },
+    { "key": "services-education-online", "name": "인터넷 강의" },
+    { "key": "people-creators", "name": "디지털 크리에이터" }
+  ],
+  "fields": [
+    { "id": "ai-it", "title": "AI·IT·직무 교육", "desc": "AI 활용, 코딩, 업무 자동화, 직무 역량 강의", "keyword": "AI 활용", "match": ["코딩", "직무", "교육 콘텐츠"] },
+    { "id": "english", "title": "영어·외국어", "desc": "영어 회화, 토익, 외국어 강의", "keyword": "영어 회화", "match": ["영어"] },
+    { "id": "exam", "title": "입시·학습", "desc": "수능, 중·고등 교과 강의", "keyword": "수능", "match": ["수능", "고등학생", "중학생"] },
+    { "id": "civil", "title": "공무원·자격시험", "desc": "공무원, 자격증 시험 강의", "keyword": "공무원 시험", "match": ["공무원", "프리패스"] },
+    { "id": "hobby", "title": "취미·클래스", "desc": "취미, 원데이, 온라인 클래스", "keyword": "취미 클래스", "match": ["취미"] },
+    { "id": "creator", "title": "교육 크리에이터·유튜브", "desc": "유튜브·SNS로 가르치는 크리에이터", "keyword": "교육 유튜브", "match": ["교육 콘텐츠", "재테크", "영향력"] }
+  ]
+}
