@@ -38,12 +38,12 @@ const page = ({ title, desc, shareDesc = '', path, body, jsonld = '' }) => fix(`
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:site_name" content="강사 AI 노출 진단">
-<meta property="og:image" content="${SITE}/og.png?v=2">
-<meta property="og:image:secure_url" content="${SITE}/og.png?v=2">
+<meta property="og:image" content="${SITE}/og.png?v=3">
+<meta property="og:image:secure_url" content="${SITE}/og.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI에게 강사를 물으면, 내 이름이 나올까? — AI 6곳의 답과 내 이름 비교">
+<meta property="og:image:alt" content="AI에게 강사를 물어보면, 내 이름이 나올까? — AI 6곳의 답과 내 이름 비교">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -109,10 +109,10 @@ await mkdir(new URL('dist/field/', root), { recursive: true });
 for (const f of fields) {
   const s = fieldSummary(f);
   const title = `AI가 추천하는 ${f.title} 강사·플랫폼 — AI 6곳 답 분석`;
-  const desc = `${f.title} 강사를 AI에게 물으면 누가 나올까? ${week} 주 AI 6곳의 답에서 많이 나온 이름 ${s.names.slice(0, 3).map(n => n.name).join(', ')} 등과 AI가 인용한 플랫폼·글을 정리했습니다.`;
+  const desc = `${f.title} 강사를 AI에게 물어보면 누가 나올까? ${week} 주 AI 6곳의 답에서 많이 나온 이름 ${s.names.slice(0, 3).map(n => n.name).join(', ')} 등과 AI가 인용한 플랫폼·글을 정리했습니다.`;
   const body = `<main data-field="${f.id}">
 <section class="hero sm"><div class="wrap"><p class="crumb"><a href="/">강사 AI 노출 진단</a> · 분야별 AI 추천 지도</p>
-<h1>AI에게 ${esc(f.title)} 강사를 물으면</h1><p class="lead">${esc(f.desc)} 분야 질문 ${s.qs.length}개를 AI 서비스 6곳에 물었을 때의 답을 정리했습니다. ${esc(week)} 주 데이터입니다.</p></div></section>
+<h1>AI에게 ${esc(f.title)} 강사를 물어보면</h1><p class="lead">${esc(f.desc)} 분야 질문 ${s.qs.length}개를 AI 서비스 6곳에 물었을 때의 답을 정리했습니다. ${esc(week)} 주 데이터입니다.</p></div></section>
 <div class="wrap page-body">${s.html}
 <div class="cta">${formHtml(f.id)}</div>${resultBox}</div>
 </main>
@@ -125,13 +125,13 @@ for (const f of fields) {
 const ex = data.questions.find(q => q.text.includes('코딩')) || data.questions[0];
 const exRows = ex.responses.map(r => `<div class="row"><b>${esc(r.model)}</b><span${r.entities[0] ? '' : ' class="none"'}>${r.entities[0] ? esc(r.entities[0].name) : '이름을 말하지 않음'}</span></div>`).join('');
 const index = page({
-  title: '강사 AI 노출 진단 — AI에게 강사를 물으면, 내 이름이 나올까?',
+  title: '강사 AI 노출 진단 — AI에게 강사를 물어보면, 내 이름이 나올까?',
   desc: `ChatGPT·Claude·Gemini·네이버 AI 등 6곳에 강사를 물었을 때 내 이름이 나오는지, AI가 어디를 읽는지 GenRank.com 데이터로 확인하고 4주 실행 계획을 받는 개인 강사용 무료 진단입니다.`,
   shareDesc: 'ChatGPT·네이버 AI 등 6곳의 실제 답에 내 이름이 나오는지 확인하고, AI가 읽는 곳과 4주 실행 계획을 무료로 받아 보세요.',
   path: '/',
   body: `<main>
 <section class="hero"><div class="wrap hero-grid">
-<div><h1>AI에게 강사를 물으면,<br><em>내 이름이 나올까?</em></h1>
+<div><h1>AI에게 강사를 물어보면,<br><em>내 이름이 나올까?</em></h1>
 <p class="lead">수강생은 이제 검색 대신 AI에게 “좋은 강사 추천해 줘”라고 묻습니다. 영업 연락을 돌리지 않아도 문의가 오려면 AI 답에 이름이 나와야 합니다. 지금 내 위치를 확인하고, AI가 읽는 곳에 무엇을 쌓을지 정하세요.</p>
 <a class="demo" href="${questionUrl(ex.slug)}" rel="noopener"><p class="dq">“${esc(ex.text)}”</p>${exRows}<p class="note">각 AI가 맨 처음 말한 이름 · ${esc(week)} 주 · 출처 GenRank.com</p></a>
 </div>

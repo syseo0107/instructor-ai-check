@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "강사 AI 노출 진단 — AI에게 강사를 물으면 내 이름이 나올까? GenRank.com 데이터로 확인하고 4주 실행 계획을 받습니다",
+  "description": "강사 AI 노출 진단 — AI에게 강사를 물어보면 내 이름이 나올까? GenRank.com 데이터로 확인하고 4주 실행 계획을 받습니다",
   "scripts": {
     "fetch": "node --env-file=.env scripts/fetch-data.mjs",
     "fetch:ci": "node scripts/fetch-data.mjs",
