@@ -40,6 +40,7 @@ jobs:
         env:
           SITE_URL: https://uxdbea.com/instructor-ai-check
           BASE_PATH: /instructor-ai-check
+          ANALYTICS_ID: ${{ vars.ANALYTICS_ID }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -9,6 +9,19 @@ const data = JSON.parse(await readFile(new URL('data/genrank.json', root), 'utf8
 const { fields, categories } = JSON.parse(await readFile(new URL('data/fields.json', root), 'utf8'));
 const week = data.questions[0]?.week_start || '';
 const totalNames = data.categories.reduce((s, c) => s + c.rankings.length, 0);
+// 방문 통계(GA4). ANALYTICS_ID(G-로 시작)가 있을 때만 넣는다. 입력값·주소의 #뒷부분은 보내지 않는다.
+const GA_ID = /^G-[A-Z0-9]+$/.test(process.env.ANALYTICS_ID || '') ? process.env.ANALYTICS_ID : '';
+const GA = GA_ID ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}', {
+  page_location: location.origin + location.pathname + location.search,
+  allow_google_signals: false,
+  allow_ad_personalization_signals: false
+});
+</script>` : '';
 const fix = html => BASE ? html.replace(/(href|src|action)="\/(?!\/)/g, `$1="${BASE}/`) : html;
 
 const FONT = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">`;
@@ -28,6 +41,7 @@ const page = ({ title, desc, path, body, jsonld = '' }) => fix(`<!DOCTYPE html>
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${GA}
 ${FONT}
 <link rel="stylesheet" href="/style.css">
 ${jsonld}
@@ -38,7 +52,7 @@ ${jsonld}
 ${body}
 <footer class="foot"><div class="wrap">
 <p>데이터 출처: <a href="https://www.genrank.com/ko-kr" rel="noopener">GenRank.com</a> · AI 서비스 6곳(ChatGPT, 네이버 AI 브리핑, Claude, Gemini, 구글 AI 개요, 네이버 AI탭)에 매주 같은 질문을 하고 받은 답 · ${esc(week)} 주 측정</p>
-<p>입력한 이름과 채널 주소는 이 브라우저 안에서만 계산에 쓰고 어디에도 보내지 않습니다. GenRank.com은 이 진단이나 특정 강사를 보증하지 않습니다.</p>
+<p>입력한 이름과 채널 주소는 이 브라우저 안에서만 계산에 쓰고 어디에도 보내지 않습니다.${GA_ID ? ' 사이트 개선을 위해 방문 통계(Google Analytics 4: 어디서 들어왔는지, 어떤 버튼을 눌렀는지)를 수집하며, 입력한 이름·주소는 통계에 보내지 않습니다.' : ''} GenRank.com은 이 진단이나 특정 강사를 보증하지 않습니다.</p>
 <p><a href="https://github.com/syseo0107/instructor-ai-check" rel="noopener">GitHub 저장소</a></p>
 </div></footer>
 </body>
@@ -90,7 +104,7 @@ for (const f of fields) {
   const s = fieldSummary(f);
   const title = `AI가 추천하는 ${f.title} 강사·플랫폼 — AI 6곳 답 분석`;
   const desc = `${f.title} 강사를 AI에게 물으면 누가 나올까? ${week} 주 AI 6곳의 답에서 많이 나온 이름 ${s.names.slice(0, 3).map(n => n.name).join(', ')} 등과 AI가 인용한 플랫폼·글을 정리했습니다.`;
-  const body = `<main>
+  const body = `<main data-field="${f.id}">
 <section class="hero sm"><div class="wrap"><p class="crumb"><a href="/">강사 AI 노출 진단</a> · 분야별 AI 추천 지도</p>
 <h1>AI에게 ${esc(f.title)} 강사를 물으면</h1><p class="lead">${esc(f.desc)} 분야 질문 ${s.qs.length}개를 AI 서비스 6곳에 물었을 때의 답을 정리했습니다. ${esc(week)} 주 데이터입니다.</p></div></section>
 <div class="wrap page-body">${s.html}

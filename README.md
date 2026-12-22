@@ -23,6 +23,7 @@
 - 결과는 링크로 공유하거나 진단서로 인쇄할 수 있습니다.
 - 계산은 정해진 규칙으로 하며, AI가 지어낸 문장이나 숫자는 없습니다.
 - 입력한 이름과 주소는 브라우저 안에서만 쓰고 어디에도 보내지 않습니다.
+- 사이트 개선을 위해 방문 통계(Google Analytics 4)를 수집할 수 있습니다. 보내는 것은 유입 경로(UTM 포함 주소, `#` 뒷부분 제외)와 버튼 이벤트(분야, 채널 입력 개수, 이름 찾음 여부 등)뿐이며, 입력한 이름·채널 주소는 보내지 않습니다. Google 신호와 광고 개인화는 껐습니다.
 - AI 답을 조작하는 방법(가짜 후기, 대가성 글, 위키 셀프 작성)은 권하지 않습니다.
 
 ## 쓰는 GenRank.com API
@@ -48,6 +49,8 @@ npm run build           # 정적 사이트 → dist/
 npm test                # 진단 규칙 확인
 ```
 
+- 방문 통계를 켜려면 저장소 변수 `ANALYTICS_ID`에 GA4 측정 ID(`G-…`)를 넣습니다. 비워 두면 통계 코드가 들어가지 않습니다. 로컬에서는 `ANALYTICS_ID=G-… npm run build`.
+- 수집하는 이벤트: `run_diagnosis`(field, channels, name_found, from_shared_link), `copy_result_link`, `print_report`, `field_card_click`, `view_field`, `genrank_click`(link_type).
 - 저장소에 `GENRANK_API_KEY` 시크릿을 넣어 두면 GitHub Actions가 매주 화요일 오전에 새 데이터를 받아 다시 배포합니다.
 - 사이트는 미리 받은 데이터로 만든 정적 페이지라 방문자가 늘어도 API를 부르지 않고, API 키가 브라우저에 노출되지 않습니다.
 

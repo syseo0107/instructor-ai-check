@@ -3,6 +3,8 @@ import { diagnose, esc, entityUrl, questionUrl, platformName } from './diagnose.
 
 const $ = id => document.getElementById(id);
 const BASE = document.documentElement.dataset.base || '';
+// 방문 통계 이벤트. 이름·채널 주소 같은 입력값은 절대 넣지 않는다.
+const track = (name, params = {}) => { if (typeof window.gtag === 'function') window.gtag('event', name, params); };
 const form = $('diag-form');
 const out = $('result');
 let data, fields;
@@ -74,11 +76,12 @@ ${patterns.length ? `<p class="tags">${patterns.map(p => `<span class="tag" titl
   out.hidden = false;
   out.focus();
   out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  $('print').addEventListener('click', () => window.print());
+  $('print').addEventListener('click', () => { track('print_report', { field: input.field }); window.print(); });
   $('copy-link').addEventListener('click', async e => {
     const p = new URLSearchParams({ n: input.name, f: input.field });
     input.channels.forEach(c => p.append('c', c));
     const url = `${location.origin}${location.pathname}#${p.toString()}`;
+    track('copy_result_link', { field: input.field });
     try { await navigator.clipboard.writeText(url); e.target.textContent = '복사됨 ✓'; }
     catch { e.target.textContent = '복사하지 못했습니다'; }
     setTimeout(() => { e.target.textContent = '결과 링크 복사'; }, 2000);
@@ -90,7 +93,9 @@ async function run(input) {
   btn.disabled = true; btn.textContent = '진단하는 중…';
   try {
     await load();
-    render(diagnose(data, fields, input), input);
+    const r = diagnose(data, fields, input);
+    render(r, input);
+    track('run_diagnosis', { field: r.field.id, channels: input.channels.length, name_found: r.me.hits.length > 0, from_shared_link: !!input.fromLink });
     try { localStorage.setItem('iac-input', JSON.stringify(input)); } catch {}
   } catch (e) {
     out.hidden = false;
@@ -126,8 +131,22 @@ form.addEventListener('submit', e => {
 // 공유 링크(#n=…&f=…&c=…)로 열었을 때 바로 진단
 const hp = new URLSearchParams(location.hash.slice(1));
 if (hp.get('n')) {
-  const input = { name: hp.get('n'), field: hp.get('f') || form.elements.field.value, channels: hp.getAll('c') };
+  const input = { name: hp.get('n'), field: hp.get('f') || form.elements.field.value, channels: hp.getAll('c'), fromLink: true };
   fill(input); run(input);
 } else {
   try { const saved = JSON.parse(localStorage.getItem('iac-input') || 'null'); if (saved && !form.dataset.field) fill(saved); } catch {}
 }
+
+// 분야 페이지 조회, 분야 카드 클릭, GenRank.com 링크 클릭
+const fieldPage = document.querySelector('main[data-field]');
+if (fieldPage) track('view_field', { field: fieldPage.dataset.field });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a) return;
+  if (a.classList.contains('fcard')) {
+    track('field_card_click', { field: (a.getAttribute('href').match(/field\/([^/]+)/) || [])[1] || '' });
+  } else if (/genrank\.com/.test(a.href)) {
+    const m = a.href.match(/genrank\.com\/ko-kr\/(e|q|c)\//);
+    track('genrank_click', { link_type: m ? { e: 'entity', q: 'question', c: 'category' }[m[1]] : 'home' });
+  }
+});
