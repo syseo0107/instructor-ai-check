@@ -38,12 +38,12 @@ const page = ({ title, desc, shareDesc = '', path, body, jsonld = '' }) => fix(`
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:site_name" content="강사 AI 노출 진단">
-<meta property="og:image" content="${SITE}/og.png?v=3">
-<meta property="og:image:secure_url" content="${SITE}/og.png?v=3">
+<meta property="og:image" content="${SITE}/og.png?v=4">
+<meta property="og:image:secure_url" content="${SITE}/og.png?v=4">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI에게 강사를 물어보면, 내 이름이 나올까? — AI 6곳의 답과 내 이름 비교">
+<meta property="og:image:alt" content="AI 답에 내 이름은? — ChatGPT, Claude, 네이버 AI탭이 말한 코딩 강사 1위와 비어 있는 내 이름">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
