@@ -96,6 +96,12 @@ thead th { font-size: 13px; color: var(--sub); font-weight: 600; border-bottom: 
 .plan ul { margin: 0; padding-left: 18px; font-size: 15px; }
 .src { font-size: 13px; color: var(--sub); margin-top: 20px; border-top: 1px solid var(--line); padding-top: 10px; }
 
+.maker { display: flex; justify-content: space-between; align-items: center; gap: 14px 24px; flex-wrap: wrap; margin-top: 20px; padding: 18px 20px; border-radius: 12px; background: var(--sky-bg); break-inside: avoid; }
+.maker h3 { font-size: 20px; margin: 2px 0 4px; }
+.maker p { margin: 0; }
+.maker .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; }
+.maker .btn:not(.ghost):hover { color: #fff; }
+
 .band { padding: 26px 0; }
 .band h2 { font-size: clamp(24px, 3vw, 30px); }
 .band .lead { color: var(--sub); margin: 6px 0 16px; }
@@ -126,6 +132,8 @@ thead th { font-size: 13px; color: var(--sub); font-weight: 600; border-bottom: 
   .cover li .mine { justify-self: start; }
   .top nav a { margin-left: 0; margin-right: 12px; }
   .result { padding: 16px; }
+  .maker { padding: 16px; }
+  .maker .acts, .maker .btn { width: 100%; }
 }
 @media print {
   @page { size: A4; margin: 12mm; }

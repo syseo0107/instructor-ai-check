@@ -5,6 +5,8 @@ const $ = id => document.getElementById(id);
 const BASE = document.documentElement.dataset.base || '';
 // 방문 통계 이벤트. 이름·채널 주소 같은 입력값은 절대 넣지 않는다.
 const track = (name, params = {}) => { if (typeof window.gtag === 'function') window.gtag('event', name, params); };
+// 만든 사람 소개·문의가 있는 홈. 같은 통계 속성이라 UTM을 붙이면 처음 유입 경로가 덮이므로 maker_click 이벤트로만 센다.
+const HOME = 'https://uxdbea.com/';
 const form = $('diag-form');
 const out = $('result');
 let data, fields;
@@ -72,7 +74,10 @@ ${patterns.length ? `<p class="tags">${patterns.map(p => `<span class="tag" titl
 <section class="blk"><h3><span>3</span>AI가 읽는 곳과 내 채널</h3>${covHtml}</section>
 <section class="blk"><h3><span>4</span>AI가 인용한 글</h3>${pageHtml}</section>
 <section class="blk"><h3><span>5</span>4주 실행 계획</h3>${planHtml}</section>
-<p class="src">출처: <a href="https://www.genrank.com/ko-kr" rel="noopener">GenRank.com</a> · AI 서비스 6곳에 매주 같은 질문을 하고 받은 답 · ${esc(week)} 주 측정</p>`;
+<p class="src">출처: <a href="https://www.genrank.com/ko-kr" rel="noopener">GenRank.com</a> · AI 서비스 6곳에 매주 같은 질문을 하고 받은 답 · ${esc(week)} 주 측정</p>
+<aside class="maker" aria-labelledby="maker-h"><div><p class="kicker">이 진단을 만든 사람</p><h3 id="maker-h">AI 강사 서승연</h3>
+<p>기획 실무 10년, 고용노동부 NCS 확인강사. 기업·학교·부트캠프에서 AI 활용을 가르칩니다.</p></div>
+<div class="acts"><a class="btn" href="${HOME}#contact" data-maker="contact">강의 문의하기</a><a class="btn ghost" href="${HOME}#about" data-maker="about">강사 소개 보기</a></div></aside>`;
   out.hidden = false;
   out.focus();
   out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -137,7 +142,7 @@ if (hp.get('n')) {
   try { const saved = JSON.parse(localStorage.getItem('iac-input') || 'null'); if (saved && !form.dataset.field) fill(saved); } catch {}
 }
 
-// 분야 페이지 조회, 분야 카드 클릭, GenRank.com 링크 클릭
+// 분야 페이지 조회, 분야 카드 클릭, 만든 사람 링크 클릭, GenRank.com 링크 클릭
 const fieldPage = document.querySelector('main[data-field]');
 if (fieldPage) track('view_field', { field: fieldPage.dataset.field });
 document.addEventListener('click', e => {
@@ -145,6 +150,8 @@ document.addEventListener('click', e => {
   if (!a) return;
   if (a.classList.contains('fcard')) {
     track('field_card_click', { field: (a.getAttribute('href').match(/field\/([^/]+)/) || [])[1] || '' });
+  } else if (a.dataset.maker) {
+    track('maker_click', { link_type: a.dataset.maker });
   } else if (/genrank\.com/.test(a.href)) {
     const m = a.href.match(/genrank\.com\/ko-kr\/(e|q|c)\//);
     track('genrank_click', { link_type: m ? { e: 'entity', q: 'question', c: 'category' }[m[1]] : 'home' });
